@@ -1,5 +1,5 @@
 import Config
 
-config :aoc_majorspace,
+config :aoc,
   prefix: AocItsMajorSpace.Solutions,
   generate_comments: true
