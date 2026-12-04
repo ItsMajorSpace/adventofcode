@@ -52,24 +52,27 @@ defmodule AocItsMajorSpace.Solutions.Y26.Day02Test do
     assert {:ok, @part_one_solution} == AoC.run(2026, 2, :part_one)
   end
 
-  # test "part two example" do
-  #   input = ~S"""
-  #   This is an
-  #   example input.
-  #   replace with
-  #   an example from
-  #   the AoC website.
-  #   """
-  #
-  #   assert CHANGE_ME == solve(input, :part_two)
-  # end
+  test "part two example" do
+    inputs = [
+      # {"rybryb", 32},          
+      {"vrvbvg", 33},
+      {"groovyyoyo", 55},
+      {"roygbvroygbvroygbv", 103}
+    ]
+
+    for x <- inputs do
+      {input, res} = x
+      assert res == solve(input, :part_two)
+    end
+  end
 
   # You may also implement a test to validate the part two to ensure that you
   # did not broke your shared modules when implementing another problem.
 
-  # @part_two_solution CHANGE_ME
-  #
-  # test "part two solution" do
-  #   assert {:ok, @part_two_solution} == AoC.run(2026, 2, :part_two)
-  # end
+  @part_two_solution CHANGE_ME
+
+  test "part two solution" do
+    IO.inspect(AoC.run(2026, 2, :part_two), label: "part_two")
+    assert {:ok, @part_two_solution} == AoC.run(2026, 2, :part_two)
+  end
 end

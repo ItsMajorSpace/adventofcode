@@ -7,25 +7,30 @@ defmodule AocItsMajorSpace.Solutions.Y26.Day02 do
     |> String.graphemes()
   end
 
-  def next(_cur_col, [], _acc), do: 0
+  def distance(idx_cur, idx_next),
+    do:
+      if(idx_cur >= idx_next,
+        do: 6 - idx_cur + idx_next,
+        else: idx_next - idx_cur
+      )
+
+  def idx_of(char) do
+    "roygbv" |> String.graphemes() |> Enum.find_index(fn c -> c == char end)
+  end
+
+  def next(_, [], _), do: 0
 
   def next(cur_col, [head_col | tail], acc) do
-    graphemes = "roygbv" |> String.graphemes()
-    idx_cur = graphemes |> Enum.find_index(fn c -> c == cur_col end)
-
-    idx_next =
-      graphemes
-      |> Enum.find_index(fn c -> c == head_col end)
-
-    step_size = if idx_cur >= idx_next, do: 6 - idx_cur + idx_next, else: idx_next - idx_cur
-    next(head_col, tail, acc) + step_size
+    next(head_col, tail, acc) + distance(idx_of(cur_col), idx_of(head_col))
   end
 
   def part_one(problem) do
     next("r", problem, 0)
   end
 
-  # def part_two(problem) do
-  #   problem
-  # end
+  def part_two(problem) do
+    cur = "r"
+
+    next(cur, problem |> Enum.sort_by(fn c -> distance(idx_of(cur), idx_of(c)) end, :desc), 0)
+  end
 end
